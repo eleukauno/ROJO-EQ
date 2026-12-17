@@ -33,6 +33,7 @@ static constexpr int numEqPresets = (int) (sizeof (eqPresets) / sizeof (eqPreset
 class RojoEqProcessor : public juce::AudioProcessor
 {
 public:
+    float uiScale = 1.0f;   // tamano de la ventana (se guarda con el proyecto)
     RojoEqProcessor();
     ~RojoEqProcessor() override = default;
 

@@ -1,5 +1,6 @@
 #pragma once
 #include "PluginProcessor.h"
+#include "ScalableEditor.h"
 
 // Columna de LEDs de salida
 class LedMeter : public juce::Component
@@ -31,11 +32,11 @@ private:
     float level = -60.0f;
 };
 
-class RojoEqEditor : public juce::AudioProcessorEditor, private juce::Timer
+class RojoEqPanel : public juce::Component, private juce::Timer
 {
 public:
-    explicit RojoEqEditor (RojoEqProcessor&);
-    ~RojoEqEditor() override;
+    explicit RojoEqPanel (RojoEqProcessor&);
+    ~RojoEqPanel() override;
     void paint (juce::Graphics&) override;
     void resized() override;
     void timerCallback() override;
@@ -64,5 +65,13 @@ private:
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> bAtt;
     int lastPresetStamp = -1;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RojoEqEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RojoEqPanel)
+};
+
+// editor escalable que envuelve al panel
+class RojoEqEditor : public ScalableEditor<RojoEqPanel, RojoEqProcessor>
+{
+public:
+    using ScalableEditor::ScalableEditor;
+    void timerCallback() { getPanel().timerCallback(); }
 };

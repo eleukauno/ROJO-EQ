@@ -1,5 +1,8 @@
 # ROJO EQ (111)
 
+
+**Novedad:** ventana escalable. Arrastrá la esquina de abajo a la derecha (60 % a 200 %); el tamaño se guarda con el proyecto.
+
 EQ clase A al estilo de los módulos de consola británica de los 70, con selectores de frecuencia por pasos y color de transformador. Para FL Studio, Ableton y cualquier DAW con VST3 o AU.
 
 ## Descargar

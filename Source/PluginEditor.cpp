@@ -1,6 +1,6 @@
 #include "PluginEditor.h"
 
-RojoEqEditor::RojoEqEditor (RojoEqProcessor& p) : AudioProcessorEditor (&p), proc (p)
+RojoEqPanel::RojoEqPanel (RojoEqProcessor& p) : proc (p)
 {
     auto& s = proc.apvts;
     auto knob = [&] (RojoKnob& k, const char* id) { addAndMakeVisible (k); sAtt.push_back (std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (s, id, k.slider)); };
@@ -24,9 +24,9 @@ RojoEqEditor::RojoEqEditor (RojoEqProcessor& p) : AudioProcessorEditor (&p), pro
     startTimerHz (30);
 }
 
-RojoEqEditor::~RojoEqEditor() { setLookAndFeel (nullptr); }
+RojoEqPanel::~RojoEqPanel() { setLookAndFeel (nullptr); }
 
-void RojoEqEditor::timerCallback()
+void RojoEqPanel::timerCallback()
 {
     meter.setLevel (proc.meterOut.load());
     if (proc.presetChanged.load() != lastPresetStamp)
@@ -36,7 +36,7 @@ void RojoEqEditor::timerCallback()
     }
 }
 
-void RojoEqEditor::paint (juce::Graphics& g)
+void RojoEqPanel::paint (juce::Graphics& g)
 {
     rojoPaint::panel (g, getLocalBounds());
     rojoPaint::header (g, getLocalBounds().removeFromTop (46), "ROJO EQ", "ECUALIZADOR CLASE A  /  111");
@@ -50,7 +50,7 @@ void RojoEqEditor::paint (juce::Graphics& g)
     rojoPaint::screw (g, (float) getWidth() - 16, (float) getHeight() - 16);
 }
 
-void RojoEqEditor::resized()
+void RojoEqPanel::resized()
 {
     auto r = getLocalBounds();
     auto top = r.removeFromTop (46).reduced (40, 10);
